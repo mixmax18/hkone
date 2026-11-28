@@ -4,8 +4,9 @@ An AI agent skill (`SKILL.md`) for researching and extracting exploitation techn
 
 ## Features
 
-- **Adaptive Hacktivity URLs:** Dynamically builds HackerOne Hacktivity queries based on vulnerability class (`ssrf`, `idor`, `graphql`, `oauth`, `race condition`, `xss`), CWE ID, program handle, sort order, and pagination.
-- **Structured Technique Extraction:** Distills reports into actionable engineering/security details (vulnerability class & root cause, preconditions, core steps/payloads, and safe verification) rather than copying raw writeups.
+- **Adaptive Hacktivity URLs:** Dynamically builds HackerOne Hacktivity queries based on vulnerability class (`ssrf`, `idor`, `graphql`, `oauth`, `race condition`, `xss`), CWE ID, program handle, sort order, and pagination, with automatic `site:hackerone.com/reports` search fallback.
+- **Structured Technique Extraction:** Distills reports into consistent, actionable engineering/security details (`Root Cause`, `Preconditions`, `Core Steps / Payload`, and `Reference`) rather than copying raw writeups.
+- **Built-in Guardrails:** Enforces defensive research, authorized testing, and non-verbatim distillation.
 - **Playbook & Skill Generation:** Can summarize findings for quick research or turn recurring patterns into new `SKILL.md` playbooks.
 
 ## Installation
