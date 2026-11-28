@@ -7,7 +7,7 @@ description: Extract techniques, exploitation patterns, and bug bounty methodolo
 
 Use this skill to search for and extract techniques from disclosed reports on HackerOne Hacktivity dynamically, tailored to the topic, CWE, or target being analyzed.
 
-## 1. Adaptive URL Construction
+## 1. Adaptive URL & Search Construction
 
 Use the following base template:
 
@@ -27,6 +27,8 @@ Adjust the parameters dynamically based on the user's request:
 - **`<PAGE>`**:
   - Start at `0`, increment (`1`, `2`, etc.) if more report samples are needed.
 
+**Search Fallback:** Because Hacktivity overview pages are JS/GraphQL-rendered, if direct fetching does not return report details, fall back to web search with `site:hackerone.com/reports <keyword> disclosed`.
+
 ## 2. Technique Extraction (Do Not Copy Verbatim)
 
 For each relevant report found, extract only the core technical details:
@@ -35,7 +37,20 @@ For each relevant report found, extract only the core technical details:
 3. **Core Steps / Payload:** The request pattern, bypass, or execution sequence that succeeded.
 4. **Verification:** How to prove valid impact without causing damage.
 
-## 3. Output
+## 3. Boundaries
 
-- If the user asks for **research/summary**: present a structured list of techniques along with links to the original reports.
+- Use strictly for defensive research, authorized testing, and educational playbooks.
+- Never copy raw report text verbatim; distill into reusable technical patterns.
+- Never execute payloads against live targets without explicit authorization.
+
+## 4. Output
+
+- If the user asks for **research/summary**: present findings using this structure:
+  ```markdown
+  ### <Technique Name>
+  - **Root Cause:** ...
+  - **Preconditions:** ...
+  - **Core Steps / Payload:** ...
+  - **Reference:** <HackerOne Report URL>
+  ```
 - If the user asks to **turn it into a new skill/playbook**: distill recurring patterns across multiple reports into a concise `SKILL.md` under `.opencode/skills/<skill-name>/SKILL.md`.
