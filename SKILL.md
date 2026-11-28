@@ -53,4 +53,4 @@ For each relevant report found, extract only the core technical details:
   - **Core Steps / Payload:** ...
   - **Reference:** <HackerOne Report URL>
   ```
-- If the user asks to **turn it into a new skill/playbook**: distill recurring patterns across multiple reports into a concise `SKILL.md` under `.opencode/skills/<skill-name>/SKILL.md`.
+- If the user asks to **turn it into a new skill/playbook**: distill recurring patterns across multiple reports into a concise `SKILL.md` in your project's skills directory (e.g., `.opencode/skills/<skill-name>/SKILL.md` or `.agents/skills/<skill-name>/SKILL.md`).
